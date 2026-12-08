@@ -112,10 +112,6 @@ h2{font-size:clamp(26px,3.4vw,44px);margin-bottom:10px}
       <span><span class="brand__n" data-ar="د/ سحر عبدالعال حامد" data-en="Dr. Sahar Abdelal Hamed">د/ سحر عبدالعال حامد</span><span class="brand__s" data-ar="نساء وتوليد وعقم — إرشاد أسري" data-en="OB-GYN, infertility and family counselling">نساء وتوليد وعقم — إرشاد أسري</span></span>
     </a>
     <div class="hd__act">
-      <div class="switch" role="group" aria-label="Language">
-        <button id="btnAr" aria-pressed="true" data-ar="عربي" data-en="AR">عربي</button>
-        <button id="btnEn" aria-pressed="false" data-ar="English" data-en="EN">English</button>
-      </div>
       <a class="tel" href="tel:+201151488500"><span>01151488500</span></a>
     </div>
   </div>
@@ -231,7 +227,7 @@ h2{font-size:clamp(26px,3.4vw,44px);margin-bottom:10px}
 (function(){
   var nodes=[].slice.call(document.querySelectorAll('[data-ar]'));
   var opts=[].slice.call(document.querySelectorAll('option[data-ar]'));
-  var btnAr=document.getElementById('btnAr'), btnEn=document.getElementById('btnEn');
+  var btnAr=document.getElementById('btnAr'), btnEn=document.getElementById('btnEn'); /* Arabic-only: no switch */
   var msg=document.getElementById('msg');
   var fSpec=document.getElementById('f-spec');
   var lang='ar';
@@ -242,8 +238,6 @@ h2{font-size:clamp(26px,3.4vw,44px);margin-bottom:10px}
     document.documentElement.dir = l==='ar'?'rtl':'ltr';
     nodes.forEach(function(n){ n.textContent = n.getAttribute('data-'+l) || n.textContent; });
     opts.forEach(function(o){ o.textContent = o.getAttribute('data-'+l) || o.textContent; });
-    btnAr.setAttribute('aria-pressed', l==='ar'?'true':'false');
-    btnEn.setAttribute('aria-pressed', l==='en'?'true':'false');
     document.title = l==='ar' ? 'د/ سحر عبدالعال حامد — نساء وتوليد وعقم وإرشاد أسري' : 'Dr. Sahar Abdelal Hamed — OB-GYN, infertility, family counselling';
     updateMsg();
   }
@@ -258,8 +252,6 @@ h2{font-size:clamp(26px,3.4vw,44px);margin-bottom:10px}
       ? 'الاختيار: ' + s + ' — مول صني سنتر. الحجز على الرقم المنشور، والعيادة لا تنشر مواعيد جلسات.'
       : 'Selected: ' + s + ' — Sunny Center Mall. Booking is on the published number; no session times are published.';
   }
-  btnAr.addEventListener('click',function(){applyLang('ar')});
-  btnEn.addEventListener('click',function(){applyLang('en')});
   fSpec.addEventListener('change',updateMsg);
   applyLang('ar');
 })();
